@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kuxhweb-agency
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn nexusweb.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
