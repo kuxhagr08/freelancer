@@ -314,9 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const btn  = contactForm.querySelector('.btn-submit');
       const name = document.getElementById('client-name')?.value?.trim();
       const email= document.getElementById('client-email')?.value?.trim();
+      const projectType = document.getElementById('project-type')?.value?.trim();
+      const message = document.getElementById('client-msg')?.value?.trim();
 
-      if (!name || !email) {
-        showToast('Please fill in name and email!', 'error');
+      if (!name || !email || !message) {
+        showToast('Please fill in name, email, and message fields!', 'error');
         return;
       }
 
@@ -325,22 +327,59 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.disabled        = true;
       btn.style.opacity   = '0.8';
 
-      // Simulate sending — replace fetch URL with Django endpoint when ready
-      await new Promise(res => setTimeout(res, 1500));
+      // Helper to get CSRF token
+      function getCsrfToken() {
+        const name = 'csrftoken';
+        const cookies = document.cookie.split(';');
+        for (let c of cookies) {
+          const [k, v] = c.trim().split('=');
+          if (k === name) return decodeURIComponent(v);
+        }
+        return '';
+      }
 
-      btn.textContent    = '✅ Sent! We\'ll reply in 24hrs';
-      btn.style.background = '#10b981';
-      btn.style.opacity  = '1';
-      showToast(`Thanks ${name}! We'll reply to ${email} soon. 🎉`, 'success', 4000);
-      contactForm.reset();
+      try {
+        const response = await fetch('/api/leads/submit/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            project_type: projectType,
+            message: message
+          })
+        });
 
-      setTimeout(() => {
-        btn.textContent      = originalText;
-        btn.style.background = '';
-        btn.disabled         = false;
-      }, 4000);
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          btn.textContent    = '✅ Message Sent!';
+          btn.style.background = '#10b981';
+          btn.style.opacity  = '1';
+          showToast(`Thanks ${name}! Your request has been saved. 🚀`, 'success', 4500);
+          contactForm.reset();
+        } else {
+          throw new Error(data.error || 'Server error occurred');
+        }
+      } catch (err) {
+        btn.textContent = '❌ Failed to send';
+        btn.style.background = '#ef4444';
+        btn.style.opacity = '1';
+        showToast(err.message || 'Something went wrong. Please try again.', 'error', 4500);
+      } finally {
+        setTimeout(() => {
+          btn.textContent      = originalText;
+          btn.style.background = '';
+          btn.style.opacity  = '1';
+          btn.disabled         = false;
+        }, 4000);
+      }
     });
   }
+
 
   // =============================================
   // 14. EMAIL COPY TO CLIPBOARD

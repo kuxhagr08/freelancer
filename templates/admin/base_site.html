@@ -17,7 +17,7 @@
 
 <style>
   /* KuxhWeb Branding Custom Styles for Django Admin */
-  :root {
+  :root, :root[data-theme="light"] {
     --primary: #7c3aed; /* Purple */
     --primary-fg: #ffffff;
     --secondary: #9333ea;
@@ -42,6 +42,45 @@
     --body-bg: #fdfdfd;
     --font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
+
+  /* Handle Dark Mode Specifically to prevent default Django overrides */
+  @media (prefers-color-scheme: dark) {
+    :root, [data-theme="dark"] {
+      --primary: #a78bfa !important; /* Lighter purple for dark mode contrast */
+      --primary-fg: #000000 !important;
+      --secondary: #c084fc !important;
+      --accent: #f472b6 !important; /* Lighter pink */
+      
+      --header-bg: #0d0d0d !important;
+      --header-color: #ffffff !important;
+      --header-link-color: #e5e7eb !important;
+      --breadcrumbs-bg: #1e152a !important;
+      --breadcrumbs-link-color: #a78bfa !important;
+      --breadcrumbs-color: #d1d5db !important;
+      
+      --button-bg: #7c3aed !important;
+      --button-hover-bg: #6d28d9 !important;
+      --default-button-bg: #2d2d2d !important;
+      --default-button-hover-bg: #3d3d3d !important;
+      
+      --link-color: #a78bfa !important;
+      --link-hover-color: #c084fc !important;
+      
+      --body-bg: #121212 !important;
+      --body-quiet-color: #9ca3af !important;
+      --primary-fg: #ffffff !important;
+    }
+    
+    /* Extra dark mode fixes */
+    .module h2, .module caption, .inline-group h2 {
+      background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+    }
+    
+    #changelist #result_list tbody tr:hover {
+      background-color: #231b2e !important;
+    }
+  }
+
 
   body {
     font-family: var(--font-family-sans-serif) !important;
