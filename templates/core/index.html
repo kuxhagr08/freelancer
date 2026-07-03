@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for Projects — India & Worldwide
+      </div>
+      <h1 class="hero-title">
+        KuxhWeb Builds<br>
+        <span class="title-gradient" id="typing-text">Extraordinary</span><br>
+        Web Platforms
+      </h1>
+      <p class="hero-desc">
+        Apne startup ka sapna poora karein. Hum aapke liye major-level dynamic websites banate hain jo clients ko impress kare aur business grow kare.
+      </p>
+      <div class="hero-cta">
+        <a href="#estimator" class="btn-primary-hero">
+          ✨ Get Free Estimate
+        </a>
+        <a href="#portfolio" class="btn-outline-hero">
+          🎨 View Work →
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-wrapper">
+        <div class="floating-card" id="tilt-card">
+          <div class="card-header-row">
+            <div class="card-avatar">🚀</div>
+            <span class="card-status">● Live Project</span>
+          </div>
+          <div class="card-title-text">Client Dashboard</div>
+          <div class="card-sub-text">E-Commerce Platform — Phase 2</div>
+          <div class="progress-list">
+            <div class="prog-item">
+              <div class="prog-label"><span>UI/UX Design</span><span>100%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill purple" style="width:100%"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-label"><span>Backend API</span><span>80%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill pink" style="width:80%"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-label"><span>3D Animation</span><span>60%</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill cyan" style="width:60%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge-1">⚡ 99% Uptime</div>
+        <div class="floating-badge-2">✅ 50+ Projects Done</div>
+        <div class="floating-badge-3">❤️ 4.9★ Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="50">0</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="30">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="3">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="99">0</div>
+      <div class="stat-label">% Client Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag reveal">🔥 What We Do</div>
+    <h2 class="section-title reveal">Premium Services<br>For Your Vision</h2>
+    <p class="section-sub reveal">Koi bhi website ya web app — hum usse world-class level pe banate hain.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-purple">🎨</div>
+        <div class="service-name">UI/UX Design</div>
+        <div class="service-desc">Figma wireframes se lekar pixel-perfect production designs tak. Har screen sundar.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-cyan">⚡</div>
+        <div class="service-name">Django Web Apps</div>
+        <div class="service-desc">Powerful Python/Django backends — APIs, dashboards, CRM, lakhon users ke liye ready.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-pink">🛒</div>
+        <div class="service-name">E-Commerce Stores</div>
+        <div class="service-desc">Razorpay/Stripe integrated, inventory management aur beautiful product pages.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-amber">📱</div>
+        <div class="service-name">Mobile Responsive</div>
+        <div class="service-desc">Mobile, tablet, desktop — har device par 100% perfect aur fast loading.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-green">🤖</div>
+        <div class="service-name">AI Integration</div>
+        <div class="service-desc">Gemini/ChatGPT powered chatbots, content generation aur smart features.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon icon-rose">🚀</div>
+        <div class="service-name">SEO & Performance</div>
+        <div class="service-desc">Google PageSpeed 90+ score, schema markup, technical SEO — sab included.</div>
+        <div class="service-arrow">Learn more →</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Cost Estimator -->
+<section class="estimator-section" id="estimator">
+  <div class="estimator-wrap">
+    <div style="text-align:center; margin-bottom: 3rem;">
+      <div class="section-tag reveal" style="justify-content:center;">💰 Budget Planner</div>
+      <h2 class="section-title reveal">Instant Cost Estimator</h2>
+      <p class="section-sub reveal" style="margin: 0 auto;">Apna project configure karein aur turat rough estimate paayen.</p>
+    </div>
+
+    <div class="estimator-card reveal">
+      <div class="est-grid">
+        <div>
+          <div class="form-group">
+            <label class="form-label">Website Type</label>
+            <select id="site-type" class="form-control">
+              <option value="500">Landing Page (~₹25,000)</option>
+              <option value="1200">Corporate Website (~₹60,000)</option>
+              <option value="2500">E-Commerce Store (~₹1,25,000)</option>
+              <option value="5000">Custom Web App (~₹2,50,000+)</option>
+              <option value="8000">AI-Powered Platform (~₹4,00,000+)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:1.2rem;">
+            <label class="form-label">Design Complexity</label>
+            <select id="design-level" class="form-control">
+              <option value="1">Standard (1x)</option>
+              <option value="1.5">Custom UI/UX (1.5x)</option>
+              <option value="2">Premium 3D Animations (2x)</option>
+              <option value="2.5">Full Brand Identity (2.5x)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:1.2rem;">
+            <label class="form-label">Number of Pages</label>
+            <input type="range" id="page-count" min="1" max="50" value="5" class="form-control range-slider">
+            <div class="range-val" id="page-count-val">5 Pages</div>
+          </div>
+
+          <div class="form-group" style="margin-top:1.2rem;">
+            <label class="form-label">Extra Features</label>
+            <select id="extras" class="form-control">
+              <option value="0">None</option>
+              <option value="300">Payment Gateway (+₹15,000)</option>
+              <option value="500">Admin Dashboard (+₹25,000)</option>
+              <option value="800">AI Chatbot (+₹40,000)</option>
+              <option value="1000">Full CRM System (+₹50,000)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="estimate-result-box">
+            <div class="est-label">💰 Estimated Budget</div>
+            <div class="est-price" id="final-price">₹25,000</div>
+            <div class="est-note">Rough estimate. Exact quote on consultation.</div>
+          </div>
+          <div>
+            <div style="font-size:0.82rem; color: var(--text-3); line-height:1.6; margin-bottom:1rem; padding: 1rem; background: var(--bg-2); border-radius: 12px;">
+              ⏱️ <strong>Delivery Time:</strong> <span id="delivery-time">2–3 weeks</span><br>
+              🛡️ <strong>Includes:</strong> Free revisions, hosting help, 1 month support
+            </div>
+            <button class="btn-discuss" id="discuss-btn">
+              📞 Discuss This Project →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section class="portfolio" id="portfolio">
+  <div class="section-inner">
+    <div class="section-tag reveal">💼 Our Work</div>
+    <h2 class="section-title reveal">Projects That<br>Wow Clients</h2>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-tab" data-filter="webapp">Web Apps</button>
+      <button class="filter-tab" data-filter="landing">Landing Pages</button>
+      <button class="filter-tab" data-filter="ai">AI Projects</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="portfolio-item reveal" data-category="ecommerce">
+        <div class="portfolio-inner-content">🛍️</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">E-Commerce</span>
+          <div class="port-title">FashionHub Store</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="webapp">
+        <div class="portfolio-inner-content">📊</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">Web App</span>
+          <div class="port-title">Analytics Dashboard</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="landing">
+        <div class="portfolio-inner-content">🚀</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">Landing Page</span>
+          <div class="port-title">SaaS Startup Page</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="ai">
+        <div class="portfolio-inner-content">🤖</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">AI Project</span>
+          <div class="port-title">AI Resume Builder</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="ecommerce">
+        <div class="portfolio-inner-content">🍕</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">E-Commerce</span>
+          <div class="port-title">Food Delivery App</div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="webapp">
+        <div class="portfolio-inner-content">🏥</div>
+        <div class="portfolio-overlay">
+          <span class="port-tag">Web App</span>
+          <div class="port-title">Clinic Management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <div class="contact-bg-glow"></div>
+  <div class="contact-bg-glow-2"></div>
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-tag" style="background: rgba(167,139,250,0.15); color: var(--primary-light); margin-bottom: 1rem;">📬 Let's Connect</div>
+      <h2>Ready to Build<br>Something <span style="background: linear-gradient(135deg, var(--primary-light), var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Amazing?</span></h2>
+      <p>Apna project idea share karein. Hum 24 ghante ke andar respond karte hain aur ek free consultation dete hain.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="info-icon">📧</div>
+          <a href="mailto:kuxhagr08@gmail.com" style="color:rgba(255,255,255,0.8); text-decoration:none;">kuxhagr08@gmail.com</a>
+        </div>
+        <div class="contact-info-item">
+          <div class="info-icon">✈️</div>
+          <a href="https://t.me/webdevloper08" target="_blank" style="color:rgba(255,255,255,0.8); text-decoration:none;">t.me/webdevloper08</a>
+        </div>
+        <div class="contact-info-item">
+          <div class="info-icon">📍</div>
+          <span>India — Remote Worldwide</span>
+        </div>
+        <div class="social-connect-row">
+          <a href="mailto:kuxhagr08@gmail.com" class="social-pill" id="email-btn">📧 Email Me</a>
+          <a href="https://t.me/webdevloper08" target="_blank" class="social-pill tg">✈️ Telegram</a>
+          <a href="https://wa.me/919876543210" target="_blank" class="social-pill wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-box reveal">
+      <form id="contact-form">
+        <div class="contact-form-group">
+          <label class="contact-label">Your Name *</label>
+          <input type="text" class="contact-input" id="client-name" placeholder="Aapka naam" required>
+        </div>
+        <div class="contact-form-group">
+          <label class="contact-label">Email Address *</label>
+          <input type="email" class="contact-input" id="client-email" placeholder="your@email.com" required>
+        </div>
+        <div class="contact-form-group">
+          <label class="contact-label">Website Type</label>
+          <input type="text" class="contact-input" id="project-type" placeholder="e.g. E-commerce, Portfolio, etc.">
+        </div>
+        <div class="contact-form-group">
+          <label class="contact-label">Tell Us About Your Project</label>
+          <textarea class="contact-input" id="project-desc" placeholder="Apne project ke baare mein batayein..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          🚀 Send Message — It's Free!
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919876543210?text=Hi%20KuxhWeb!%20I%20want%20to%20discuss%20a%20project." 
+   target="_blank" class="whatsapp-float" id="whatsapp-float" title="Chat on WhatsApp">
+  💬
+</a>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="back-to-top" title="Back to Top">↑</button>
+
+{% endblock %}

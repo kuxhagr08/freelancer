@@ -1,0 +1,7 @@
+# Git Ignore — In files ko track mat karo
+venv/
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+*.log

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}KuxhWeb — Premium Web Agency India{% endblock %}</title>
+  <meta name="description" content="KuxhWeb builds premium, major-level dynamic websites & web apps for startups and businesses across India and worldwide. Connect via kuxhagr08@gmail.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Kuxh<span>Web</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Three.js 3D Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">Kuxh<span>Web</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#estimator">Pricing</a>
+        <a href="#contact" class="btn-nav">Get Started ✨</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Kuxh<span>Web</span></div>
+      <p>© 2026 KuxhWeb Agency — Built with ❤️ in India</p>
+      <div class="footer-links">
+        <a href="mailto:kuxhagr08@gmail.com" class="footer-link">📧 kuxhagr08@gmail.com</a>
+        <a href="https://t.me/webdevloper08" target="_blank" class="footer-link">✈️ t.me/webdevloper08</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{% static 'js/three-bg.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!-- ═══ KAI CHATBOT WIDGET ═══ -->
+  <div id="kai-chat-launcher" title="Chat with KAI — KuxhWeb AI">
+    <div class="kai-pulse-ring"></div>
+    <span class="kai-launcher-icon">🤖</span>
+    <span class="kai-launcher-label">Ask KAI</span>
+  </div>
+
+  <div id="kai-chat-window">
+    <!-- Header -->
+    <div class="kai-header">
+      <div class="kai-header-left">
+        <div class="kai-avatar">K</div>
+        <div>
+          <div class="kai-name">KAI — KuxhWeb AI</div>
+          <div class="kai-status"><span class="kai-dot"></span> Online • Always Ready</div>
+        </div>
+      </div>
+      <div class="kai-header-actions">
+        <button class="kai-clear-btn" id="kai-clear" title="Clear chat">🗑️</button>
+        <button class="kai-close-btn" id="kai-close" title="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Suggested Chips (Quick Actions) -->
+    <div class="kai-chips" id="kai-chips">
+      <button class="kai-chip" data-msg="What are your prices?">💰 Pricing</button>
+      <button class="kai-chip" data-msg="What technologies do you use?">🛠️ Tech Stack</button>
+      <button class="kai-chip" data-msg="How can I contact you?">📞 Contact</button>
+      <button class="kai-chip" data-msg="How long does a website take?">⏱️ Timeline</button>
+      <button class="kai-chip" data-msg="Tell me about KuxhWeb">ℹ️ About Us</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="kai-messages" id="kai-messages">
+      <div class="kai-msg bot">
+        <div class="kai-msg-avatar">K</div>
+        <div class="kai-msg-bubble">
+          Namaste! 👋 Main <strong>KAI</strong> hoon — KuxhWeb ka AI Assistant.<br><br>
+          Main aapko websites, pricing, tech, aur projects ke baare mein help kar sakta hoon. Kuch bhi puchein! 🚀
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing Indicator (hidden by default) -->
+    <div class="kai-typing" id="kai-typing" style="display:none">
+      <div class="kai-msg-avatar">K</div>
+      <div class="kai-typing-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="kai-input-bar">
+      <input type="text" id="kai-input" class="kai-input" placeholder="Apna sawaal yahan likhein…" maxlength="500" autocomplete="off">
+      <button class="kai-send-btn" id="kai-send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+  <!-- ═══ END CHATBOT ═══ -->
+
+  <script src="{% static 'js/chatbot.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
