@@ -33,9 +33,12 @@ SECRET_KEY = 'django-insecure-6o2#wyj6prx!c)6x&_6@9pwrj(h1rp!0z4j)qkt9lc)#1%pdu+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ['true', '1', 'yes']
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost,localhost:8000,127.0.0.1:8000').split(',')
 if 'RENDER_EXTERNAL_HOSTNAME' in os.environ:
     ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
+if 'VERCEL_URL' in os.environ:
+    ALLOWED_HOSTS.append(os.environ['VERCEL_URL'])
+    ALLOWED_HOSTS.append('.vercel.app') # Allows all subdomains under vercel.app
 
 # Application definition
 
