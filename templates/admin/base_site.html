@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | KuxhWeb Admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}" style="font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.5px;">
+    Kuxh<span style="background: linear-gradient(135deg, #ec4899, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Web</span> Admin
+  </a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* KuxhWeb Branding Custom Styles for Django Admin */
+  :root {
+    --primary: #7c3aed; /* Purple */
+    --primary-fg: #ffffff;
+    --secondary: #9333ea;
+    --accent: #ec4899; /* Pink */
+    
+    /* Override Django Admin CSS Variables */
+    --header-bg: #030303; /* Deep Dark Header */
+    --header-color: #ffffff;
+    --header-link-color: #f3f4f6;
+    --breadcrumbs-bg: #faf5ff;
+    --breadcrumbs-link-color: #7c3aed;
+    --breadcrumbs-color: #4b5563;
+    
+    --button-bg: #7c3aed;
+    --button-hover-bg: #6d28d9;
+    --default-button-bg: #f3f4f6;
+    --default-button-hover-bg: #e5e7eb;
+    
+    --link-color: #7c3aed;
+    --link-hover-color: #9333ea;
+    
+    --body-bg: #fdfdfd;
+    --font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-family-sans-serif) !important;
+  }
+
+  #header {
+    background: var(--header-bg) !important;
+    border-bottom: 3px solid #7c3aed !important;
+    padding: 15px 40px !important;
+  }
+
+  #header a:hover {
+    color: var(--accent) !important;
+  }
+
+  .module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+    color: white !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    border-radius: 6px 6px 0 0 !important;
+  }
+
+  div.breadcrumbs {
+    background: var(--breadcrumbs-bg) !important;
+    padding: 10px 40px !important;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1) !important;
+    font-size: 0.85rem !important;
+  }
+
+  div.breadcrumbs a {
+    color: var(--breadcrumbs-link-color) !important;
+    font-weight: 600 !important;
+  }
+
+  input[type=submit].default, .submit-row input[type=submit].default {
+    background: linear-gradient(135deg, #7c3aed, #ec4899) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    transition: transform 0.2s, opacity 0.2s !important;
+  }
+
+  input[type=submit].default:hover, .submit-row input[type=submit].default:hover {
+    transform: translateY(-1px) !important;
+    opacity: 0.95 !important;
+  }
+
+  .button, input[type=submit], input[type=button], .submit-row a.deletelink {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+  }
+
+  .module {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.05) !important;
+    border: 1px solid rgba(124, 58, 237, 0.1) !important;
+    overflow: hidden !important;
+  }
+
+  /* Table styling */
+  #changelist #result_list tbody tr:hover {
+    background-color: #faf5ff !important;
+  }
+
+  #changelist #result_list th.sorted .text a {
+    color: #7c3aed !important;
+  }
+</style>
+{% endblock %}
