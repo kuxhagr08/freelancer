@@ -397,17 +397,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =============================================
-  // 15. WHATSAPP FLOAT — Show after 5s delay
+  // 15. TELEGRAM FLOAT — Show after 5s delay
   // =============================================
-  const waFloat = document.getElementById('whatsapp-float');
-  if (waFloat) {
-    waFloat.style.opacity = '0';
-    waFloat.style.transform = 'scale(0)';
-    waFloat.style.transition = 'all 0.5s cubic-bezier(0.23,1,0.32,1)';
+  const tgFloat = document.getElementById('telegram-float');
+  if (tgFloat) {
+    tgFloat.style.opacity = '0';
+    tgFloat.style.transform = 'scale(0)';
+    tgFloat.style.transition = 'all 0.5s cubic-bezier(0.23,1,0.32,1)';
     setTimeout(() => {
-      waFloat.style.opacity   = '1';
-      waFloat.style.transform = 'scale(1)';
+      tgFloat.style.opacity   = '1';
+      tgFloat.style.transform = 'scale(1)';
     }, 5000);
   }
+
 
 });
