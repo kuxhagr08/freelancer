@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+import dj_database_url
 
 # Load .env file automatically
 load_dotenv(BASE_DIR / '.env' if 'BASE_DIR' in dir() else Path(__file__).resolve().parent.parent / '.env')
@@ -96,6 +97,21 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+# If DATABASE_URL is provided in the environment (Vercel/Render Postgres, Supabase, Neon)
+if os.environ.get('DATABASE_URL'):
+    DATABASES['default'] = dj_database_url.config(
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True
+    )
+elif 'VERCEL' in os.environ:
+    # Ephemeral fallback database in /tmp for Vercel if DATABASE_URL is not set.
+    # WARNING: This is ephemeral and resets on cold starts.
+    DATABASES['default'] = {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': '/tmp/db.sqlite3',
+    }
 
 
 # Password validation
